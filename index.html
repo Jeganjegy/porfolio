@@ -556,9 +556,31 @@ footer.end .y{color:var(--orange)}
 .xr p{color:var(--muted);font-size:1rem}
 .xr h4{color:var(--c,var(--cream))}
 .xr .cubebox{width:auto;height:auto;padding:8px;background:#16241a;border:3px solid;border-color:#050a06 #3a4d3e #3a4d3e #050a06;position:relative}
-.xr .cubebox::after{content:attr(data-block);position:absolute;left:calc(100% + 14px);top:50%;translate:0 -50%;white-space:nowrap;font-family:var(--mc);font-size:.78rem;letter-spacing:.03em;color:var(--c,#fff);background:#100010;border:2px solid var(--c,#fff);padding:5px 9px;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:3}
-.xr:hover .cubebox::after,.xr .cubebox:focus-within::after{opacity:1}
-@media (max-width:700px){.xr .cubebox::after{display:none}}
+/* experience list: alternating slide-in on scroll, idle cube bob, hover lift with colour sweep, block name as a tag */
+.exp>.xr{position:relative;overflow:hidden;transition:translate .8s cubic-bezier(.2,.8,.2,1),transform .3s ease,box-shadow .3s ease}
+.exp>.xr.rv{translate:-28px 0}
+.exp>.xr.rv:nth-child(even){translate:28px 0}
+.exp>.xr.rv.in{translate:0 0}
+.exp>.xr:nth-child(2){transition-delay:.06s}
+.exp>.xr:nth-child(3){transition-delay:.12s}
+.exp>.xr:nth-child(4){transition-delay:.18s}
+.exp>.xr:nth-child(5){transition-delay:.24s}
+.exp>.xr:nth-child(6){transition-delay:.3s}
+.xr::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,var(--c,#fff) 50%,transparent 65%);opacity:0;transform:translateX(-100%);transition:transform .7s ease,opacity .3s ease}
+.xr>*{position:relative;z-index:1}
+.xr:hover{transform:translateX(6px);box-shadow:inset 6px 0 0 var(--c,#fff)}
+.xr:hover::before{opacity:.14;transform:translateX(100%)}
+.xr .cubebox{animation:xr-bob 3.2s ease-in-out infinite;transition:transform .35s ease}
+.exp>.xr:nth-child(2n) .cubebox{animation-delay:-1.2s}
+.exp>.xr:nth-child(3n) .cubebox{animation-delay:-2.1s}
+.xr:hover .cubebox{transform:scale(1.1) rotate(-3deg)}
+.xr:hover .cube{animation-duration:4s}
+.xr .blk{display:table;margin-top:8px;padding:3px 8px 2px;font-family:var(--mc);font-size:.8rem;letter-spacing:.03em;line-height:1.3;color:var(--c,#fff);background:rgba(0,0,0,.28);border:2px solid var(--c,#fff)}
+.xr.now .kk::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--green,#62d82e);vertical-align:middle;animation:xr-pulse 1.6s steps(2,end) infinite}
+@keyframes xr-bob{50%{translate:0 -6px}}
+@keyframes xr-pulse{50%{box-shadow:0 0 0 6px rgba(98,216,46,0)}}
+@media (max-width:700px){.exp>.xr.rv{translate:-14px 0}.exp>.xr.rv:nth-child(even){translate:14px 0}}
+@media (prefers-reduced-motion:reduce){.exp>.xr,.xr .cubebox,.xr::before,.xr.now .kk::before{animation:none;transition:none}.exp>.xr.rv{translate:0 0}}
 
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills span{font-family:var(--mc);font-size:1rem;padding:5px 10px 3px;background:#16281b;border:2px solid #2b4130}
@@ -648,7 +670,7 @@ html[data-theme="light"] .item{background:#ffffff;border-color:#ffffff #b9ccaa #
 html[data-theme="light"] .item.ench{border-color:var(--orange)}
 html[data-theme="light"] .xr[style*="#c79bff"] h4{color:#5b3aa8}html[data-theme="light"] .xr[style*="#5ffbf1"] h4{color:#0f7f86}html[data-theme="light"] .xr[style*="#fcee4b"] h4{color:#8a6100}html[data-theme="light"] .xr[style*="#e4e4e4"] h4{color:#4f585c}html[data-theme="light"] .xr[style*="#e8a06a"] h4{color:#a4501c}html[data-theme="light"] .xr[style*="#41f384"] h4{color:#15813e}
 html[data-theme="light"] .xr .cubebox{background:#e6efd9;border-color:#8ea582 #ffffff #ffffff #8ea582}
-html[data-theme="light"] .xr .cubebox::after{background:#ffffff;color:#15240f;border-color:#15240f}
+html[data-theme="light"] .xr .blk{background:#ffffff;color:#15240f;border-color:#15240f}
 html[data-theme="light"] .sklist,html[data-theme="light"] .sl{border-color:#b5c6a6}
 html[data-theme="light"] .sl{border-bottom-color:#b5c6a6}
 html[data-theme="light"] .sl h3{opacity:calc(.4 + var(--lit)*.6);text-shadow:calc(var(--lit)*3px) calc(var(--lit)*3px) 0 rgba(185,80,10,calc(var(--lit)*.9))}
@@ -1012,7 +1034,7 @@ html.iv-on{overflow:hidden}
   <div class="wrap" style="margin-top:120px">
     <div class="head rv"><div class="eyebrow">Experience</div><h2>Where I've worked</h2></div>
     <div class="exp">
-      <article class="xr pn og rv" style="--c:#c79bff"><span class="cubebox" data-block="Netherite Block" style="--s:40px"><span class="cube" data-cube="netherite" style="--t:10s"></span></span><div><span class="kk">February 2026–Present</span><h4>Mindlogicx (Mediax)</h4><span class="role">Visual Designer</span></div><p>Create production-ready marketing and campaign visuals across digital and print, maintaining brand consistency across channels. Collaborate with the Digital Marketing team and use AI-assisted tools to explore creative variations.</p></article><article class="xr pn gr rv" style="--c:#5ffbf1"><span class="cubebox" data-block="Diamond Block" style="--s:40px"><span class="cube" data-cube="diamond" style="--t:14s"></span></span><div><span class="kk">January 2025–January 2026</span><h4>Aastrazen Technologies Pvt Ltd</h4><span class="role">Visual Designer</span></div><p>Created graphic design and UI/UX assets for digital marketing initiatives. Retouched and composited images and resized assets for web and social platforms.</p></article><article class="xr pn" style="--c:#fcee4b"><span class="cubebox" data-block="Gold Block" style="--s:40px"><span class="cube" data-cube="gold" style="--t:14s"></span></span><div><span class="kk">November–December 2024</span><h4>Clevertize</h4><span class="role">Studio Designer Trainee</span></div><p>Contributed to Swiggy Instamart campaign design execution by resizing artwork, refining assets, and adapting creative to platform specifications.</p></article><article class="xr pn" style="--c:#e4e4e4"><span class="cubebox" data-block="Iron Block" style="--s:40px"><span class="cube" data-cube="iron" style="--t:14s"></span></span><div><span class="kk">July–August 2024</span><h4>AssetPlus</h4><span class="role">Graphic Design Intern</span></div><p>Supported the marketing team with production asset creation, image resizing, retouching, and brand-aligned creative.</p></article><article class="xr pn" style="--c:#e8a06a"><span class="cubebox" data-block="Copper Block" style="--s:40px"><span class="cube" data-cube="copper" style="--t:14s"></span></span><div><span class="kk">October 2023–June 2024</span><h4>TATA Elxsi</h4><span class="role">Automation &amp; Validation Intern</span></div><p>Worked with workflow automation and validation in the transportation business unit and developed Python scripting skills for production automation.</p></article><article class="xr pn" style="--c:#41f384"><span class="cubebox" data-block="Emerald Block" style="--s:40px"><span class="cube" data-cube="emeraldblk" style="--t:12s"></span></span><div><span class="kk">2021–Present</span><h4>Black Magic Design Studio</h4><span class="role">Founder &amp; Lead Designer</span></div><p>Run an independent design studio delivering branding, print, and digital assets. Manage projects from brief to production-ready delivery.</p></article>
+      <article class="xr now pn og rv" style="--c:#c79bff"><span class="cubebox" data-block="Netherite Block" style="--s:40px"><span class="cube" data-cube="netherite" style="--t:10s"></span></span><div><span class="kk">February 2026–Present</span><h4>Mindlogicx (Mediax)</h4><span class="role">Visual Designer</span><span class="blk">Netherite Block</span></div><p>Create production-ready marketing and campaign visuals across digital and print, maintaining brand consistency across channels. Collaborate with the Digital Marketing team and use AI-assisted tools to explore creative variations.</p></article><article class="xr pn gr rv" style="--c:#5ffbf1"><span class="cubebox" data-block="Diamond Block" style="--s:40px"><span class="cube" data-cube="diamond" style="--t:14s"></span></span><div><span class="kk">January 2025–January 2026</span><h4>Aastrazen Technologies Pvt Ltd</h4><span class="role">Visual Designer</span><span class="blk">Diamond Block</span></div><p>Created graphic design and UI/UX assets for digital marketing initiatives. Retouched and composited images and resized assets for web and social platforms.</p></article><article class="xr pn rv" style="--c:#fcee4b"><span class="cubebox" data-block="Gold Block" style="--s:40px"><span class="cube" data-cube="gold" style="--t:14s"></span></span><div><span class="kk">November–December 2024</span><h4>Clevertize</h4><span class="role">Studio Designer Trainee</span><span class="blk">Gold Block</span></div><p>Contributed to Swiggy Instamart campaign design execution by resizing artwork, refining assets, and adapting creative to platform specifications.</p></article><article class="xr pn rv" style="--c:#e4e4e4"><span class="cubebox" data-block="Iron Block" style="--s:40px"><span class="cube" data-cube="iron" style="--t:14s"></span></span><div><span class="kk">July–August 2024</span><h4>AssetPlus</h4><span class="role">Graphic Design Intern</span><span class="blk">Iron Block</span></div><p>Supported the marketing team with production asset creation, image resizing, retouching, and brand-aligned creative.</p></article><article class="xr pn rv" style="--c:#e8a06a"><span class="cubebox" data-block="Copper Block" style="--s:40px"><span class="cube" data-cube="copper" style="--t:14s"></span></span><div><span class="kk">October 2023–June 2024</span><h4>TATA Elxsi</h4><span class="role">Automation &amp; Validation Intern</span><span class="blk">Copper Block</span></div><p>Worked with workflow automation and validation in the transportation business unit and developed Python scripting skills for production automation.</p></article><article class="xr now pn rv" style="--c:#41f384"><span class="cubebox" data-block="Emerald Block" style="--s:40px"><span class="cube" data-cube="emeraldblk" style="--t:12s"></span></span><div><span class="kk">2021–Present</span><h4>Black Magic Design Studio</h4><span class="role">Founder &amp; Lead Designer</span><span class="blk">Emerald Block</span></div><p>Run an independent design studio delivering branding, print, and digital assets. Manage projects from brief to production-ready delivery.</p></article>
     </div>
     <div class="head rv" style="margin-top:56px;margin-bottom:20px"><div class="eyebrow">Leadership</div></div>
     <div class="skgrid">
