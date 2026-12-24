@@ -24,11 +24,6 @@ html.xm-off .xm-snow{display:none}
 @media (max-width:700px){.xm-tree{right:6px;top:96px;width:48px;height:66px}}
 html.xm-off .xm-tree{display:none}
 
-/* snow drift lying on every section heading (drawn as a pseudo-element; the text does not move) */
-.xm-cap{position:relative}
-.xm-cap::before{content:"";position:absolute;left:-6px;right:-6px;top:-16px;height:24px;pointer-events:none;image-rendering:pixelated;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' shape-rendering='crispEdges'%3E%3Cg fill='%23f4fbff'%3E%3Crect x='0' y='7' width='24' height='9'/%3E%3Crect x='2' y='4' width='6' height='3'/%3E%3Crect x='11' y='1' width='8' height='6'/%3E%3Crect x='19' y='4' width='5' height='3'/%3E%3C/g%3E%3Crect fill='%23cfe6f5' x='0' y='13' width='24' height='3'/%3E%3C/svg%3E") left bottom/36px 24px repeat-x}
-html.xm-off .xm-cap::before{display:none}
-
 /* gift box flying to the allay, and the open box where he opened it */
 .xpo.xm-gift{filter:drop-shadow(0 0 8px rgba(255,210,63,.9))}
 .xpo.xm-open{width:56px;height:56px;margin:-28px 0 0 -28px;animation:xm-pop 1.6s ease-out forwards}

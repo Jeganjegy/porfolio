@@ -298,9 +298,6 @@
   function init() {
     document.documentElement.classList.toggle('xm-off', !on);
 
-    // snow drifts on every section heading (class only; the look is in xmas.css)
-    document.querySelectorAll('section h2').forEach(function (h) { h.classList.add('xm-cap'); });
-
     // the tree beside the hero
     var hello = document.getElementById('hello');
     if (hello) {
