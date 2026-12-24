@@ -1,0 +1,37 @@
+/* Christmas layer (trial). Removable: delete the assets/xmas folder and the lines marked XMAS in index.html. */
+
+/* snowfall + sleigh canvas: sits above the page content, under the top bar, HUD and allay */
+.xm-snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:58}
+html.xm-off .xm-snow{display:none}
+
+/* on / off button, bottom right (visitors can switch the effects off and on) */
+.xm-toggle{position:fixed;z-index:61;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;padding:7px 12px 6px;margin:0;border:3px solid #050c07;outline:2px solid #2a2a2a;background:#0f1d13;color:var(--cream);font-family:var(--mc);font-size:.92rem;line-height:1;cursor:pointer;box-shadow:0 3px 0 #050c07}
+.xm-toggle:hover{background:#16281b}
+.xm-toggle:focus-visible{outline:3px solid var(--green)}
+.xm-dot{width:10px;height:10px;flex:none;background:#eaf7ff;box-shadow:0 0 0 2px #9cc9e4}
+.xm-toggle[aria-pressed="false"] .xm-dot{background:#4a5d48;box-shadow:none}
+.xm-n{color:var(--green)}
+/* narrow screens: the bottom HUD sits in the middle, so the button rides above it */
+@media (max-width:960px){.xm-toggle{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:700px){.xm-toggle .xm-lbl{display:none}}
+
+/* one-time greeting, shown under the top bar like the page toasts */
+.xm-hint{position:fixed;z-index:79;left:50%;translate:-50% 0;top:calc(84px + env(safe-area-inset-top,0px));max-width:calc(100% - 32px);padding:10px 16px 8px;background:#0f1d13;border:3px solid #050c07;outline:2px solid #2a2a2a;color:var(--cream);font-family:var(--mc);font-size:1rem;line-height:1.3;text-align:center;pointer-events:none;transition:opacity .9s}
+.xm-hint.out{opacity:0}
+
+/* pixel Christmas tree, beside the hero copy (sits above the character, clear of the text) */
+.xm-tree{position:absolute;z-index:2;right:56px;top:112px;width:96px;height:132px;image-rendering:pixelated;pointer-events:none}
+@media (max-width:700px){.xm-tree{right:6px;top:96px;width:48px;height:66px}}
+html.xm-off .xm-tree{display:none}
+
+/* snow drift lying on every section heading (drawn as a pseudo-element; the text does not move) */
+.xm-cap{position:relative}
+.xm-cap::before{content:"";position:absolute;left:-6px;right:-6px;top:-16px;height:24px;pointer-events:none;image-rendering:pixelated;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' shape-rendering='crispEdges'%3E%3Cg fill='%23f4fbff'%3E%3Crect x='0' y='7' width='24' height='9'/%3E%3Crect x='2' y='4' width='6' height='3'/%3E%3Crect x='11' y='1' width='8' height='6'/%3E%3Crect x='19' y='4' width='5' height='3'/%3E%3C/g%3E%3Crect fill='%23cfe6f5' x='0' y='13' width='24' height='3'/%3E%3C/svg%3E") left bottom/36px 24px repeat-x}
+html.xm-off .xm-cap::before{display:none}
+
+/* gift box flying to the allay, and the open box where he opened it */
+.xpo.xm-gift{filter:drop-shadow(0 0 8px rgba(255,210,63,.9))}
+.xpo.xm-open{width:56px;height:56px;margin:-28px 0 0 -28px;animation:xm-pop 1.6s ease-out forwards}
+@keyframes xm-pop{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.2);opacity:1}60%{transform:scale(1);opacity:1}100%{transform:translateY(-34px) scale(1);opacity:0}}
+.xm-prize{position:fixed;z-index:95;transform:translate(-50%,-100%);padding:8px 12px 6px;background:#0f1d13;border:3px solid #050c07;outline:2px solid #2a2a2a;color:var(--cream);font-family:var(--mc);font-size:.95rem;line-height:1.3;white-space:nowrap;pointer-events:none;transition:opacity .8s}
+.xm-prize.out{opacity:0}
