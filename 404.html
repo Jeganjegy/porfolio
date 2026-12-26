@@ -54,20 +54,27 @@ section[id],header[id]{scroll-margin-top:96px}
 .btn.ghost{background:#16281b;color:var(--cream);border-bottom-color:#050c07}
 
 /* fixed HUD */
-.hud{position:fixed;z-index:60;left:50%;translate:-50% 0;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:6px;pointer-events:none;width:max-content;max-width:100%}
+.hud{--cell:52px;--g:3px;--o:7px;position:fixed;z-index:60;left:50%;translate:-50% 0;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:6px;pointer-events:none;width:max-content;max-width:100%}
 .hud>*{pointer-events:auto}
 .hud{transition:translate .3s ease}
-@media (max-width:700px){.hud .xpw{display:none}.hud .slot{width:44px}.hud .bar{gap:2px;padding:3px}html.hud-away .hud{translate:-50% calc(100% + 40px)}}
-.xpw{position:relative;width:min(300px,86vw);padding-top:16px}
-.xpw .lvl{position:absolute;left:50%;top:-4px;translate:-50% 0;font-family:var(--mc);font-size:1.3rem;color:var(--green);
-  text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000}
-.xpb{height:9px;background:#0a120c;border:2px solid #000;outline:1px solid var(--line);position:relative}
-.xpb i{display:block;height:100%;background:var(--green);width:0}
-.xpb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#000 calc(10% - 2px) 10%)}
+@media (max-width:700px){.hud{--cell:44px;--g:2px;--o:6px}.hud .slot{width:44px}.hud .bar{gap:2px;padding:3px}html.hud-away .hud{translate:-50% calc(100% + 40px)}}
+.xpw{display:grid;justify-items:center;gap:6px}
+.xpw .lvl{font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--green);text-shadow:0 1px 0 #000;background:rgba(7,16,10,.92);border:2px solid #000;padding:4px 8px 3px}
+.trail{position:relative;display:grid;grid-template-columns:repeat(6,var(--cell));gap:var(--g);padding:0 var(--o);align-items:center;height:16px}
+.trail::before{content:"";position:absolute;left:calc(var(--o) + var(--cell) / 2);right:calc(var(--o) + var(--cell) / 2);top:50%;height:4px;translate:0 -50%;background:repeating-linear-gradient(90deg,#2b3f2e 0 6px,transparent 6px 10px)}
+.trail i{position:relative;z-index:1;width:12px;height:12px;justify-self:center;background:#16241a;border:2px solid #050a06;box-shadow:inset 0 0 0 1px #3a4d3e}
+.trail i.on{background:var(--green);box-shadow:0 0 8px -1px var(--green)}
+.trail i.cur{outline:2px solid var(--orange);outline-offset:2px}
 .bar{display:flex;gap:3px;padding:4px;background:rgba(7,16,10,.88);border:3px solid #000;outline:2px solid var(--line)}
-.slot{width:min(52px,14vw);aspect-ratio:1;display:grid;place-items:center;background:#16241a;border:3px solid;border-color:#050a06 #3a4d3e #3a4d3e #050a06;text-decoration:none;position:relative}
-.slot:hover{background:#21352a}
-.slot[aria-current="true"]{border-color:var(--orange);box-shadow:0 0 0 2px #000,0 0 18px -2px var(--orange)}
+.slot{width:var(--cell);display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;position:relative}
+.hb-tile{width:100%;aspect-ratio:1;display:grid;place-items:center;background:#16241a;border:3px solid;border-color:#050a06 #3a4d3e #3a4d3e #050a06}
+.hb-lbl{font:600 10px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;color:#cfe6c4;white-space:nowrap;text-shadow:0 1px 0 #000}
+.slot[aria-current="true"] .hb-lbl{color:var(--orange)}
+.hcard{position:absolute;bottom:calc(100% + 10px);left:0;translate:-50% 0;width:max-content;max-width:min(260px,calc(100vw - 16px));padding:10px 12px;background:rgba(7,16,10,.96);border:3px solid #000;outline:2px solid var(--line);color:#eef7e8;font:500 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;pointer-events:none;opacity:0;transition:opacity .15s ease;z-index:2}
+.hcard.on{opacity:1}
+.hcard b{display:block;margin-bottom:3px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.slot:hover .hb-tile,.slot:focus-visible .hb-tile{background:#21352a}
+.slot[aria-current="true"] .hb-tile{border-color:var(--orange);box-shadow:0 0 0 2px #000,0 0 18px -2px var(--orange)}
 .slot .cube{animation:none;transform:rotateX(-26deg) rotateY(38deg)}
 
 /* top bar */
@@ -648,12 +655,19 @@ html[data-theme="light"] .tb-title{text-shadow:2px 2px 0 rgba(169,71,5,.22)}
 html[data-theme="light"] .tb-name b{color:var(--cream);text-shadow:none}
 html[data-theme="light"] .tb-name small{color:var(--muted)}
 html[data-theme="light"] .topbar{background:linear-gradient(90deg,rgba(98,216,46,.34),rgba(238,245,225,0) 42%,rgba(238,245,225,0) 58%,rgba(255,138,31,.34)),linear-gradient(180deg,rgba(238,245,225,.97),rgba(238,245,225,.74) 65%,rgba(238,245,225,0))}
-html[data-theme="light"] .xpw .lvl{text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff}
+html[data-theme="light"] .xpw .lvl{text-shadow:none;color:#2f7d14;background:rgba(255,255,255,.95);border-color:#15240f}
 html[data-theme="light"] .xpb{background:#d6e3c4;border-color:#15240f}
 html[data-theme="light"] .bar{background:rgba(255,255,255,.93);border-color:#15240f}
-html[data-theme="light"] .slot{background:#f4f9ec;border-color:#8ea582 #ffffff #ffffff #8ea582}
-html[data-theme="light"] .slot:hover{background:#e3efd5}
-html[data-theme="light"] .slot[aria-current="true"]{box-shadow:0 0 0 2px #ffffff,0 0 14px -2px var(--orange)}
+html[data-theme="light"] .slot .hb-tile{background:#f4f9ec;border-color:#8ea582 #ffffff #ffffff #8ea582}
+html[data-theme="light"] .trail i{background:#f4f9ec;border-color:#8ea582;box-shadow:none}
+html[data-theme="light"] .trail i.on{background:#3f9b1f;box-shadow:none}
+html[data-theme="light"] .trail::before{background:repeating-linear-gradient(90deg,#8ea582 0 6px,transparent 6px 10px)}
+html[data-theme="light"] .hb-lbl{color:#15240f;text-shadow:0 1px 0 #ffffff}
+html[data-theme="light"] .slot[aria-current="true"] .hb-lbl{color:#b35300}
+html[data-theme="light"] .hcard{background:rgba(255,255,255,.97);color:#15240f;border-color:#15240f;outline-color:#8ea582}
+html[data-theme="light"] .hcard b{color:#3f9b1f}
+html[data-theme="light"] .slot:hover .hb-tile{background:#e3efd5}
+html[data-theme="light"] .slot[aria-current="true"] .hb-tile{box-shadow:0 0 0 2px #ffffff,0 0 14px -2px var(--orange)}
 html[data-theme="light"] .hero{background:#dfeccd}
 html[data-theme="light"] #world{filter:brightness(1.4) saturate(.9)}
 html[data-theme="light"] .veil{background:linear-gradient(90deg,rgba(238,245,225,.95) 0,rgba(238,245,225,.8) 34%,rgba(238,245,225,.12) 58%,transparent 70%),linear-gradient(180deg,rgba(238,245,225,.75),transparent 22%)}
@@ -974,15 +988,9 @@ html.iv-on{overflow:hidden}
 
 
 <div class="hud">
-  <div class="xpw"><span class="lvl" id="lvl">0</span><div class="xpb"><i id="xpfill"></i></div></div>
-  <nav class="bar" aria-label="Sections">
-    <a class="slot" href="#hello" data-name="Home" data-short="Home" aria-label="Home"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="grass"></span></span></a>
-    <a class="slot" href="#about" data-name="About" data-short="About" aria-label="About"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="planks"></span></span></a>
-    <a class="slot" href="#work" data-name="Work" aria-label="Work"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="amber"></span></span></a>
-    <a class="slot" href="#cases" data-name="Brand Studies" data-short="Brands" aria-label="Brand Studies"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="stone"></span></span></a>
-    <a class="slot" href="#insights" data-name="Insights" aria-label="Insights"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="log"></span></span></a>
-    <a class="slot" href="#contact" data-name="Contact" aria-label="Contact"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="emerald"></span></span></a>
-  </nav>
+  <div class="xpw"><span class="lvl" id="lvl">1 of 6 explored</span><div class="trail" id="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <nav class="bar" aria-label="Sections"><a class="slot" href="#hello" data-name="Home" data-short="Home" data-desc="Start here: who I am and what I design." aria-label="Home. Start here: who I am and what I design."><span class="hb-tile"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="grass"></span></span></span><span class="hb-lbl">Home</span></a><a class="slot" href="#about" data-name="About" data-short="About" data-desc="Who I am, my experience and how I work." aria-label="About. Who I am, my experience and how I work."><span class="hb-tile"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="planks"></span></span></span><span class="hb-lbl">About</span></a><a class="slot" href="#work" data-name="Work" data-short="Work" data-desc="Brand identity, campaigns, social media and motion." aria-label="Work. Brand identity, campaigns, social media and motion."><span class="hb-tile"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="amber"></span></span></span><span class="hb-lbl">Work</span></a><a class="slot" href="#cases" data-name="Brand Studies" data-short="Brands" data-desc="Full case studies: brand identities and UI/UX projects." aria-label="Brand Studies. Full case studies: brand identities and UI/UX projects."><span class="hb-tile"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="stone"></span></span></span><span class="hb-lbl">Brands</span></a><a class="slot" href="#insights" data-name="Insights" data-short="Insights" data-desc="Short notes on design and craft from the blog." aria-label="Insights. Short notes on design and craft from the blog."><span class="hb-tile"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="log"></span></span></span><span class="hb-lbl">Insights</span></a><a class="slot" href="#contact" data-name="Contact" data-short="Contact" data-desc="Start a project, or just say hello." aria-label="Contact. Start a project, or just say hello."><span class="hb-tile"><span class="cubebox" style="--s:26px"><span class="cube" data-cube="emerald"></span></span></span><span class="hb-lbl">Contact</span></a></nav>
+  <div class="hcard" id="hcard" aria-hidden="true"><b></b><span></span></div>
 </div>
 
 <div id="home">
@@ -1491,13 +1499,24 @@ var hl=$$('.hl').map(function(el){var words=el.textContent.trim().split(/\s+/);e
 var pnEl=$('#pagename');function setTitle(l,sh){pnEl.innerHTML='<span class="l">'+l+'</span><span class="s">'+sh+'</span>';pnEl.classList.remove('swap');void pnEl.offsetWidth;pnEl.classList.add('swap')}
 
 var ids=['hello','about','work','cases','insights','contact'],slots=$$('.slot'),projs=$$('.proj'),tick=false,lastCur='';
+var explored={},trailEl=$('#trail'),lvlEl=$('#lvl'),hcard=$('#hcard'),hcOn=null,lastPtr='mouse';
+function markExplored(c){explored[c]=true;var n=0;ids.forEach(function(id,i){var on=!!explored[id];if(on)n++;trailEl.children[i].classList.toggle('on',on);trailEl.children[i].classList.toggle('cur',id===c)});lvlEl.textContent=n+' of 6 explored'}
+function showCard(a){if(!a){hcard.classList.remove('on');hcOn=null;return}hcOn=a;hcard.querySelector('b').textContent=a.getAttribute('data-name');hcard.querySelector('span').textContent=a.getAttribute('data-desc');hcard.classList.add('on');var h=$('.hud').getBoundingClientRect(),r=a.getBoundingClientRect(),half=hcard.offsetWidth/2,x=Math.max(half+8,Math.min(window.innerWidth-half-8,r.left+r.width/2));hcard.style.left=(x-h.left)+'px'}
+document.addEventListener('pointerdown',function(e){lastPtr=e.pointerType;if(!(e.target.closest&&e.target.closest('.bar')))showCard(null)},{passive:true});
+slots.forEach(function(s){
+  s.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')showCard(s)});
+  s.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')showCard(null)});
+  s.addEventListener('focus',function(){if(s.matches(':focus-visible'))showCard(s)});
+  s.addEventListener('blur',function(){showCard(null)});
+  s.addEventListener('click',function(e){if(e.detail!==0&&lastPtr==='touch'&&hcOn!==s){e.preventDefault();e.stopImmediatePropagation();showCard(s)}});
+});
 function update(){
   tick=false;if(root.classList.contains('in-view')){lastCur='';return}var vh=window.innerHeight,y=window.scrollY,max=Math.max(1,root.scrollHeight-vh),f=clamp(y/max,0,1);
-  $('#xpfill').style.width=(f*100).toFixed(2)+'%';$('#lvl').textContent=Math.floor(f*30);
+  
   scr=clamp(y/Math.max(1,hero.offsetHeight),0,1.4);
-  var cur=ids[0];ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=vh*.4)cur=id});
+  var cur=ids[0];ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=vh*.4){cur=id;explored[id]=true}});
   if(f>.985)cur=ids[ids.length-1];
-  if(cur!==lastCur){lastCur=cur;slots.forEach(function(s){var on=s.getAttribute('href')==='#'+cur;s.setAttribute('aria-current',on?'true':'false');if(on)setTitle(s.getAttribute('data-name'),s.getAttribute('data-short')||s.getAttribute('data-name'))})}
+  if(cur!==lastCur){lastCur=cur;markExplored(cur);slots.forEach(function(s){var on=s.getAttribute('href')==='#'+cur;s.setAttribute('aria-current',on?'true':'false');if(on)setTitle(s.getAttribute('data-name'),s.getAttribute('data-short')||s.getAttribute('data-name'))})}
   hl.forEach(function(h){var r=h.el.getBoundingClientRect(),p=clamp((vh*.88-r.top)/(r.height+vh*.4),0,1),n=Math.ceil(p*h.spans.length*1.15);h.spans.forEach(function(s,i){s.classList.toggle('on',i<n)})});
   projs.forEach(function(c,i){var nx=projs[i+1];if(!nx){c.style.transform='';return}
     var r=c.getBoundingClientRect(),nt=nx.getBoundingClientRect().top,over=clamp(1-(nt-(r.top+16))/Math.max(1,r.height),0,1);c.style.transform=over>0?'scale('+(1-.05*over).toFixed(4)+')':''});
