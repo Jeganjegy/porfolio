@@ -920,6 +920,11 @@ html.iv-on{overflow:hidden}
 .iv-btn{min-height:44px;padding:8px 16px;font-family:var(--mc);font-size:1rem;color:#fff;text-shadow:2px 2px 0 #1d3d0a;background:#3f8a17;border:3px solid #000;box-shadow:inset 0 -4px 0 #2a5c0f;cursor:pointer}
 .iv-btn.sec{text-shadow:2px 2px 0 #3f3f3f;background:#3a3a3a;box-shadow:inset 0 -4px 0 #1d1d1d}
 .iv-btn:focus-visible{outline:3px solid #ffff55;outline-offset:2px}
+/* the Allay, its XP orbs and trail stay hidden until the intro video closes, then the Allay fades back in. While the video plays, the page behind the popup is not painted and its motion pauses, so the video gets the frame budget */
+.sprite,.xpo{transition:opacity .6s ease}
+html.iv-hold .sprite,html.iv-hold .xpo,html.iv-hold .bit{opacity:0;visibility:hidden}
+html.iv-on *,html.iv-on *::before,html.iv-on *::after{animation-play-state:paused!important}
+html.iv-on main{visibility:hidden}
 /* 404 view: shown when a link points to nothing in the portfolio */
 .nf{display:grid;justify-items:center;text-align:center;gap:14px}
 .nf-art{position:relative;width:100%;height:clamp(200px,36vw,240px);display:grid;place-items:center}
@@ -975,7 +980,7 @@ html.iv-on{overflow:hidden}
 
 <div class="iv" id="iv" role="dialog" aria-modal="true" aria-label="Intro video" hidden>
   <div class="iv-box">
-    <video id="iv-video" playsinline preload="none" poster="assets/poster/intro-poster.jpg" src="assets/video/intro.mp4" aria-label="Intro video"></video>
+    <video id="iv-video" playsinline preload="auto" poster="assets/poster/intro-poster.jpg" src="assets/video/intro.mp4" aria-label="Intro video"></video>
     <div class="iv-bar">
       <button type="button" class="iv-btn" id="iv-mute" aria-pressed="false">Mute</button>
       <button type="button" class="iv-btn sec" id="iv-close">Close</button>
@@ -1440,6 +1445,7 @@ if(!reduce){
     g.fillStyle='#fffec4';g.fillRect(2,2,1,1);return c.toDataURL()}
   var ORB=[orbArt(0),orbArt(1)],orbs=[];
   function burst(x,y){
+    if(document.documentElement.classList.contains('iv-hold'))return;
     y=Math.max(y,topMin());
     for(var i=0;i<9;i++){var o=document.createElement('img');o.className='xpo';o.alt='';o.src=ORB[i%2];var sz=(2+Math.floor(Math.random()*3))*7;o.style.width=o.style.height=sz+'px';document.body.appendChild(o);
       var an=Math.random()*6.283,sp=2.5+Math.random()*5;orbs.push({el:o,x:x,y:y,vx:Math.cos(an)*sp*.6,vy:Math.sin(an)*sp*.6-1,t:0,sz:sz,cx:x,cy:y,ph:Math.random()*1000,hold:340+Math.random()*180})}
@@ -1460,6 +1466,7 @@ if(!reduce){
   function wake(){if(!caged)return;woke=true;caged=false;rest=false;restT=0;pulse=1;TX=ccx+90;TY=ccy-120;seen=true}
   var cg=$('#cage');if(cg){cg.addEventListener('click',wake);cg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();wake()}})}
   function loop(now){
+    if(document.documentElement.classList.contains('iv-hold')){lt=now;requestAnimationFrame(loop);return}
     var dt=Math.min(3,(now-lt)/16.67);lt=now;var t=now/1000;
     var pr=perchEl?perchEl.getBoundingClientRect():null,onPerch=false;
     if(!caged&&!orbs.length&&pr&&pr.bottom>0&&pr.top<innerHeight&&(!seen||now-lastMove>2600)){TX=pr.left+pr.width/2;TY=pr.top-26;onPerch=true}
@@ -1621,7 +1628,7 @@ fig.addEventListener('click',function(){wave=performance.now()});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){fv=e[0].isIntersecting}).observe(fig);else fv=true;
 function tf(n,x,y,extra){var p=parts[n];if(!p)return;p.el.style.transform='translate3d('+(x*S)+'px,'+((y-14.5)*S)+'px,0) '+extra}
 function loop(ms){
-  requestAnimationFrame(loop);if(!fv||!parts.head)return;
+  requestAnimationFrame(loop);if(!fv||!parts.head||document.documentElement.classList.contains('iv-on'))return;
   var t=(ms-t0)/1000;tx+=(mx-tx)*.07;ty+=(my-ty)*.07;
   var idle=reduce?0:Math.sin(t*.7)*14,yaw=-26+idle+tx*50,bob=reduce?0:Math.sin(t*1.8)*.28,sw=reduce?0:Math.sin(t*1.8)*4;
   var w=wave&&ms-wave<1900?clamp((ms-wave)/220,0,1):0,wv=w?Math.sin((ms-wave)/85)*14:0,ra=w?(150+wv)*w:sw;
@@ -1638,7 +1645,7 @@ if(reduce){var lgs=$('.lg');if(lgs&&lgs.pauseAnimations)lgs.pauseAnimations()}
 /* ---------- frame loop ---------- */
 function frame(ms){
   P.sx+=(P.x-P.sx)*.06;P.sy+=(P.y-P.sy)*.06;
-  if(!reduce&&heroVis){
+  if(!reduce&&heroVis&&!document.documentElement.classList.contains('iv-on')){
     if(window.innerWidth>900)pars.forEach(function(p){var d=+p.getAttribute('data-depth')||0;if(d)p.style.transform='translate3d('+(P.sx*d).toFixed(2)+'px,'+(P.sy*d*.6).toFixed(2)+'px,0)'});
     drawWorld(ms/1000);
   }
@@ -2573,17 +2580,20 @@ route();
 })();
 </script>
 <script>
-/* intro video popup: opens once the loading screen has faded, plays with sound when the browser allows it,
-   and closes when the video ends, when Close is pressed, or on Escape */
+/* intro video popup: the Allay stays hidden from page load until the video closes. The video opens once the loading
+   screen has faded and starts on its own: with sound when the browser allows it, otherwise muted, and the sound comes
+   on at the visitor's first tap or key press. It closes when the video ends, when Close is pressed or on Escape. */
 (function () {
+  var html = document.documentElement;
+  html.classList.add('iv-hold');
   var iv = document.getElementById('iv');
   var video = document.getElementById('iv-video');
   var mute = document.getElementById('iv-mute');
   var close = document.getElementById('iv-close');
   var ld = document.getElementById('ld');
-  if (!iv || !video) return;
-  var html = document.documentElement;
-  var shown = false;
+  if (!iv || !video) { html.classList.remove('iv-hold'); return; }
+  var shown = false, armed = false;
+  var GESTURES = ['pointerdown', 'pointerup', 'keydown', 'touchend'];
 
   function setMuteLabel() {
     mute.textContent = video.muted ? 'Unmute' : 'Mute';
@@ -2591,22 +2601,36 @@ route();
     mute.setAttribute('aria-pressed', String(video.muted));
   }
   function onKey(e) { if (e.key === 'Escape') hide(); }
+  /* the first gesture on the page turns the sound on for a video the browser started muted;
+     the Mute and Close buttons handle their own clicks */
+  function onGesture(e) {
+    if (e.target && e.target.closest && e.target.closest('.iv-bar')) return;
+    if (video.muted) { video.muted = false; setMuteLabel(); }
+    disarm();
+  }
+  function arm() {
+    if (armed) return;
+    armed = true;
+    GESTURES.forEach(function (t) { document.addEventListener(t, onGesture, true); });
+  }
+  function disarm() {
+    if (!armed) return;
+    armed = false;
+    GESTURES.forEach(function (t) { document.removeEventListener(t, onGesture, true); });
+  }
   function hide() {
+    html.classList.remove('iv-hold');
     if (iv.hidden) return;
     try { video.pause(); } catch (e) {}
+    disarm();
     iv.hidden = true;
     html.classList.remove('iv-on');
     document.removeEventListener('keydown', onKey);
   }
-  /* if the browser forced a muted start, the first tap on the popup turns the sound on */
-  function unmuteOnTap() {
-    if (video.muted) { video.muted = false; setMuteLabel(); }
-    iv.removeEventListener('pointerdown', unmuteOnTap);
-  }
   function open() {
     if (shown) return;
     shown = true;
-    if (location.hash === '#not-found') return;
+    if (location.hash === '#not-found') { hide(); return; }
     iv.hidden = false;
     html.classList.add('iv-on');
     document.addEventListener('keydown', onKey);
@@ -2616,9 +2640,10 @@ route();
     var p = video.play();
     if (p && p.catch) {
       p.catch(function () {
+        /* the browser refused sound before any visitor action: start muted, sound comes on at the first gesture */
         video.muted = true;
         setMuteLabel();
-        iv.addEventListener('pointerdown', unmuteOnTap);
+        arm();
         var q = video.play();
         if (q && q.catch) q.catch(hide);
       });
