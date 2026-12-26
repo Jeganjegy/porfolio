@@ -2383,7 +2383,6 @@ function caseFile(n){
   D.brief.forEach(function(t){brief+='<p>'+blEsc(t)+'</p>'});
   D.steps.forEach(function(st){steps+='<li><b>'+blEsc(st[0])+'</b><span>'+blEsc(st[1])+'</span></li>'});
   if(D.frames.length){D.frames.forEach(function(f){frames+='<figure><img src="'+f[0]+'" alt="'+blEsc(f[1])+'" loading="lazy"><figcaption>'+blEsc(f[2])+'</figcaption></figure>'})}
-  else{for(i=1;i<=4;i++)frames+='<figure>'+ph('Final frame '+pad(i)+' · 16:9')+'<figcaption>Placeholder: product screens to follow.</figcaption></figure>'}
   D.outcome.forEach(function(t){outc+='<p>'+blEsc(t)+'</p>'});
   return '<section class="view paper-view cf" id="case-'+n+'" data-crumb="Case '+p+'" data-short="Case" hidden aria-labelledby="case-'+n+'-t"><div class="vwrap">'+
     '<nav class="vnav"><a href="'+D.back+'">← '+blEsc(D.backLabel)+'</a><span class="vcount">Case file '+p+' / '+pad(NC)+'</span></nav>'+
@@ -2394,8 +2393,8 @@ function caseFile(n){
       '<dl class="cf-facts">'+facts+'</dl>'+
       '<section class="cf-sec"><h2><span class="sn">01</span>The brief</h2>'+brief+'</section>'+
       '<section class="cf-sec"><h2><span class="sn">02</span>Approach</h2><ol class="cf-steps">'+steps+'</ol></section>'+
-      '<section class="cf-sec"><h2><span class="sn">03</span>Final work</h2><div class="cf-frames'+(D.stack?' cf-stack':'')+'">'+frames+'</div></section>'+
-      '<section class="cf-sec"><h2><span class="sn">04</span>Outcome</h2>'+outc+'</section>'+
+      (D.frames.length?'<section class="cf-sec"><h2><span class="sn">03</span>Final work</h2><div class="cf-frames'+(D.stack?' cf-stack':'')+'">'+frames+'</div></section>':'')+
+      '<section class="cf-sec"><h2><span class="sn">'+(D.frames.length?'04':'03')+'</span>Outcome</h2>'+outc+'</section>'+
       '<nav class="post-next"><a href="#case-'+prev+'">← Case '+pad(prev)+'</a><a href="#case-'+next+'">Case '+pad(next)+' →</a></nav>'+
     '</article>'+moreCases(n)+'</div></section>';
 }
